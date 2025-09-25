@@ -29,7 +29,7 @@ function getCategoryDiscount(category) {
             return 0.15;
             
         case "snacks":
-            return 0.08
+            return 0.08; 
         
         case "access":
             return 0.05;
@@ -61,7 +61,14 @@ console.log(findProductByID(202)) //pull id 202
 console.log(findProductByID(207)) //respond null 
 
 // Task 4 
-function lineItemTotal(cartitem) {
-    
-}
+function lineItemTotal(cartItem) {
+    let product = findProductByID(cartItem.productId);
+    if (product === null || cartItem.qty <= 0) {
+        return 0; 
+    }
+    let unitPrice = priceAfterCategoryDiscount(product);
+    return cartItem.qty * unitPrice; 
+}; 
+console.log(lineItemTotal({productId: 202, qty:1})); //discounted Jersey 
+console.log(lineItemTotal({productId: 205, qty: 2})); // 2x keycaps with discount
 // Code goes here
