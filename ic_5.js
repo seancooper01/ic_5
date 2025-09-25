@@ -47,9 +47,7 @@ function priceAfterCategoryDiscount(product) {
 }
 console.log(priceAfterCategoryDiscount(products[0]))
 
-// Task 3
-
-/* old way 
+// Task 3 
 function findProductByID(id) {
    for (let product of products) {
     if (product.id === id) {
@@ -58,13 +56,12 @@ function findProductByID(id) {
    }
     return null; 
 }; 
-*/
-// new way 
-function findProductByID(id) {
-    return products.find(p => p.id === id) || null 
-}; 
+
 console.log(findProductByID(202)) //pull id 202
 console.log(findProductByID(207)) //respond null 
 
-
+// Task 4 
+function lineItemTotal(cartitem) {
+    
+}
 // Code goes here
